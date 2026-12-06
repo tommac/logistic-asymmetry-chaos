@@ -1,0 +1,9 @@
+$ python3 anc/verify.py
+[PASS] 1. Exact rational centering identity verified.
+[PASS] 2. Exact rational symmetric moments and OGF identity at r = 4 verified.
+[PASS] 3. Exact rational Jacobian invariance of the Ulam-von Neumann arcsine law verified.
+[PASS] 4. Exact rational period-2 factorization and trapping identities verified.
+[PASS] 5. Symmetrized binary Shannon entropy chord bound verified.
+[PASS] 6. Post-critical preimage cascade and sqrt(4 - r)/32 lower bound verified.
+[PASS] 7. Degree-4 symmetric Cantor invariance counterexample verified.
+ALL CHECKS PASSED.
