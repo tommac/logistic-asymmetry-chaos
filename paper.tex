@@ -1,7 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1.2in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -14,18 +14,19 @@
 
 \newcommand{\code}[1]{{\ttfamily\let\codeus\_\def\_{\codeus\allowbreak}#1}}
 \emergencystretch=1.5em
+\raggedbottom
 
-\title[Reflection asymmetry and the logistic family]{Spontaneous reflection-symmetry breaking, odd-moment rigidity, and an entropy--asymmetry inequality for the logistic family}
+\title[Reflection asymmetry and odd-moment rigidity for the logistic family]{Reflection asymmetry under non-commuting fiber symmetry, odd-moment rigidity, and an entropy--asymmetry inequality for the logistic family}
 \author{Tom Maciejewski}
 \address{Independent researcher, New Jersey, USA}
 \email{tommaciejewski4@gmail.com}
 \subjclass[2020]{Primary 37E05, 37A35; Secondary 28D20, 44A60}
-\keywords{logistic map, invariant probability measure, Kolmogorov--Sinai entropy, symmetry breaking, moment problem, Feigenbaum attractor, arcsine distribution}
+\keywords{logistic map, invariant probability measure, Kolmogorov--Sinai entropy, reflection asymmetry, moment problem, Feigenbaum attractor, arcsine distribution}
 
 \begin{document}
 
 \begin{abstract}
-Although the logistic map $f_r(x) = r x(1 - x)$ on $[0, 1]$ ($r \in (0, 4]$) is invariant under reflection $\mathcal{R}(x) = 1 - x$ across $x = 1/2$, its stationary Borel probability measures $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ exhibit universal reflection-symmetry breaking outside two isolated parameters. Write $\mathcal{A}_{\mathrm{TV}}(\mu) = \sup_{B \subseteq [0,1]}|\mu(B) - \mu(\mathcal{R}(B))| = \frac{1}{2}\|\mu - \mathcal{R}_*\mu\|_{\mathrm{TV}} \in [0, 1]$ for total-variation reflection asymmetry. We prove four elementary pen-and-paper results: (i) for every $r > 0$, every even central moment $\int (x - 1/2)^{2k}\,d\mu$ is an explicit affine function of the odd moments $(\int (x - 1/2)^{2j-1}\,d\mu)_{j=1}^k$, so $\mu \mapsto \mu - \mathcal{R}_*\mu$ is injective on $\mathcal{M}_{\mathrm{inv}}(f_r)$ (failing at degree $4$ on $[0, 1]$); (ii) Kolmogorov--Sinai entropy obeys $h_\mu(f_r) \ge (\ln 2)(1 - \mu(\{1/2\}) - \mathcal{A}_{\mathrm{TV}}(\mu))$ for all $r \in (0, 4]$ and $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$; (iii) $\operatorname{Per}(f_r) \cap \mathcal{R}(\operatorname{Per}(f_r)) \subseteq \{1/2\}$ for all $r > 0$, and on $(0, r_\infty]$ we have $\inf_\mu \mathcal{A}_{\mathrm{TV}}(\mu) = 1 - 2^{-m}$ at superattracting $2^m$-cycles and $1$ elsewhere, giving mutual singularity of $\mu$ and $\mathcal{R}_*\mu$ on the Feigenbaum attractor; and (iv) a post-critical preimage cascade forces $\inf_\mu \mathcal{A}_{\mathrm{TV}}(\mu) \ge \frac{1}{32}\sqrt{4 - r}$ on $[3, 4]$, while reflection symmetry alone singles out $\delta_{1/2}$ at $r = 2$ and $\mu_4(dx) = (\pi\sqrt{x(1-x)})^{-1}dx$ at $r = 4$ among all Borel invariant measures without assuming absolute continuity or trigonometric conjugacy.
+Every logistic map $f_r(x) = r x(1 - x)$ on $[0, 1]$ ($r \in (0, 4]$) obeys the fiber symmetry $f_r \circ \mathcal{R} = f_r$ under $\mathcal{R}(x) = 1 - x$; because $\mathcal{R}$ does not commute with $f_r$, $(f_r)_*(\mathcal{R}_*\mu) = \mu$ for every $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$, so $\mathcal{R}_*\mu$ need not be $f_r$-invariant. Write $\mathcal{A}_{\mathrm{TV}}(\mu) = \sup_{B \subseteq [0,1]}|\mu(B) - \mu(\mathcal{R}(B))| = \frac{1}{2}\|\mu - \mathcal{R}_*\mu\|_{\mathrm{TV}} \in [0, 1]$ for total-variation reflection asymmetry and $\mu_k = \int_{[0,1]}(x - 1/2)^k\,d\mu(x)$ for moments about $1/2$. We prove four results across $r \in (0, 4]$: (i) every even moment $\mu_{2k}$ is an explicit affine function of $(\mu_1, \mu_3, \dots, \mu_{2k-1})$, making $\mu \mapsto \mu - \mathcal{R}_*\mu$ injective on $\mathcal{M}_{\mathrm{inv}}(f_r)$ (whereas rigidity can fail on symmetric degree-$4$ self-maps of $[0, 1]$); (ii) Kolmogorov--Sinai entropy obeys $h_\mu(f_r) \ge (\ln 2)(1 - \mu(\{1/2\}) - \mathcal{A}_{\mathrm{TV}}(\mu))$ for all $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$; (iii) $\operatorname{Per}(f_r) \cap \mathcal{R}(\operatorname{Per}(f_r)) \subseteq \{1/2\}$, and combining our zero-entropy bound with classical unimodal period-doubling theory on $(0, r_\infty]$ gives $\inf_\mu \mathcal{A}_{\mathrm{TV}}(\mu) = 1 - 2^{-m}$ at superattracting $2^m$-cycles and $1$ elsewhere (so $\mu \perp \mathcal{R}_*\mu$ at $r = r_\infty$); and (iv) a post-critical preimage cascade yields the lower bound $\inf_\mu \mathcal{A}_{\mathrm{TV}}(\mu) \ge \frac{1}{32}\sqrt{4 - r}$ on $[3, 4]$, nonempty closed sets $K \subseteq [0, 1]$ with $f_r(K) = K$ and $\mathcal{R}(K) = K$ exist if and only if $r \in \{2, 4\}$, and $\mathcal{R}_*\mu = \mu$ uniquely selects $\delta_{1/2}$ at $r = 2$ and the arcsine law $\mu_4$ at $r = 4$ among all Borel invariant measures.
 \end{abstract}
 
 \maketitle
@@ -36,20 +37,18 @@ For $r \in (0, 4]$, the logistic map
 \begin{equation}\label{eq:logistic}
   f_r(x) := r x(1 - x), \qquad x \in [0, 1],
 \end{equation}
-introduced into modern nonlinear dynamics by May~\cite{May}, serves as the canonical one-parameter family exhibiting period-doubling cascades~\cite{Feigenbaum,Singer}, coexistence of periodic cycles~\cite{LiYorke}, and positive-measure chaotic regimes carrying absolutely continuous invariant probability measures~\cite{UlamVonNeumann,Jakobson,Misiurewicz}. Denote by $\mathcal{R} : [0, 1] \to [0, 1]$ the reflection involution across the critical point $x = 1/2$:
+introduced into modern nonlinear dynamics by May~\cite{May}, serves as the canonical one-parameter family of interval self-maps exhibiting period-doubling cascades~\cite{Feigenbaum,Singer}, coexistence of periodic cycles~\cite{LiYorke}, and positive-measure chaotic regimes carrying absolutely continuous invariant probability measures~\cite{UlamVonNeumann,Jakobson,Misiurewicz}. Denote by $\mathcal{R} : [0, 1] \to [0, 1]$ the reflection involution across the critical point $x = 1/2$:
 \[
   \mathcal{R}(x) := 1 - x, \qquad x \in [0, 1].
 \]
-Every map in the family~\eqref{eq:logistic} satisfies the exact fiber symmetry $f_r \circ \mathcal{R} = f_r$. Crucially, however, $\mathcal{R}$ does \emph{not} commute with $f_r$ ($f_r(\mathcal{R}(x)) = f_r(x) \neq 1 - f_r(x)$ in general): reflection identifies the two monotonic laps $[0, 1/2)$ and $(1/2, 1]$ rather than conjugating $f_r$ to itself.
+Every map in the family~\eqref{eq:logistic} satisfies the exact fiber identity $f_r \circ \mathcal{R} = f_r$. Crucially, however, $\mathcal{R}$ does \emph{not} commute with $f_r$ ($f_r(\mathcal{R}(x)) = f_r(x) \neq 1 - f_r(x)$ in general): reflection exchanges the two monotonic laps $[0, 1/2)$ and $(1/2, 1]$ rather than conjugating $f_r$ to itself. Consequently, if $\mu$ is an $f_r$-invariant Borel probability measure, its reflected pushforward $\mathcal{R}_*\mu$ satisfies $(f_r)_*(\mathcal{R}_*\mu) = (f_r \circ \mathcal{R})_*\mu = (f_r)_*\mu = \mu$ rather than $(f_r)_*(\mathcal{R}_*\mu) = \mathcal{R}_*\mu$, so reflection does \emph{not} act on the invariant simplex by permuting distinct invariant measures; instead, reflection invariance $\mathcal{R}_*\mu = \mu$ imposes an overdetermined constraint on a single invariant law.
 
 Let $\mathcal{M}_{\mathrm{inv}}(f_r)$ denote the nonempty compact convex Choquet simplex of all $f_r$-invariant Borel probability measures on $([0, 1], \mathcal{B}([0, 1]))$, that is, Borel probability measures $\mu$ satisfying $\mu(f_r^{-1}(B)) = \mu(B)$ for every $B \in \mathcal{B}([0, 1])$. In the chaotic regime $r \in (r_\infty, 4]$ (where $r_\infty = 3.5699456\ldots$ is the Feigenbaum accumulation parameter), $\mathcal{M}_{\mathrm{inv}}(f_r)$ is infinite-dimensional: at $r = 4$, for example, it contains $\delta_0$, $\delta_{3/4}$, infinitely many unstable periodic orbit measures, uncountably many singular Cantor measures, and the Ulam--von Neumann arcsine measure~\cite{UlamVonNeumann}
 \begin{equation}\label{eq:arcsine}
   \mu_4(dx) := \frac{dx}{\pi\sqrt{x(1 - x)}}, \qquad x \in (0, 1).
 \end{equation}
 
-In this paper we ask a basic ergodic question that appears not to have been posed or answered in the one-dimensional dynamics literature: \emph{to what extent can an invariant probability measure $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ inherit the $x \leftrightarrow 1 - x$ symmetry of the map $f_r$?}
-
-To quantify departure from reflection symmetry across all Borel invariant measures (atomic, Cantor, and smooth alike), define for any Borel probability measure $\mu$ on $[0, 1]$ its \emph{total-variation reflection asymmetry} and \emph{Wasserstein-$1$ reflection asymmetry}:
+In this paper we study how closely an arbitrary invariant probability measure $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ ($r \in (0, 4]$) can approach $\mathcal{R}$-symmetry across $[0, 1]$. To quantify departure from reflection symmetry across atomic, Cantor, and smooth invariant measures alike, define for any Borel probability measure $\mu$ on $[0, 1]$ its \emph{total-variation reflection asymmetry} and \emph{Wasserstein-$1$ reflection asymmetry}:
 \begin{align}
   \mathcal{A}_{\mathrm{TV}}(\mu)
   &:= \sup_{B \in \mathcal{B}([0, 1])} \bigl|\mu(B) - \mu\bigl(\mathcal{R}(B)\bigr)\bigr|
@@ -57,7 +56,7 @@ To quantify departure from reflection symmetry across all Borel invariant measur
   \mathcal{A}_{W_1}(\mu)
   &:= \int_0^1 \bigl|F_\mu(t) - F_{\mathcal{R}_*\mu}(t)\bigr|\,dt \in [0, 1], \label{eq:AW1}
 \end{align}
-where $(\mathcal{R}_*\mu)(B) := \mu(\mathcal{R}(B))$ and $F_\nu(t) := \nu([0, t])$. Notice that $\mathcal{A}_{\mathrm{TV}}(\mu) = 0$ if and only if $\mu$ is reflection-symmetric ($\mathcal{R}_*\mu = \mu$), whereas $\mathcal{A}_{\mathrm{TV}}(\mu) = 1$ if and only if $\mu$ and $\mathcal{R}_*\mu$ are mutually singular ($\mu \perp \mathcal{R}_*\mu$). Set the global parameter infima
+where $(\mathcal{R}_*\mu)(B) := \mu(\mathcal{R}(B))$ and $F_\nu(t) := \nu([0, t])$. Notice that $\mathcal{A}_{\mathrm{TV}}(\mu) = 0$ if and only if $\mu$ is reflection-symmetric ($\mathcal{R}_*\mu = \mu$), whereas $\mathcal{A}_{\mathrm{TV}}(\mu) = 1$ if and only if $\mu$ and $\mathcal{R}_*\mu$ are mutually singular ($\mu \perp \mathcal{R}_*\mu$). Set the parameter infima
 \[
   \Delta_{\mathrm{TV}}(r) := \inf_{\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)} \mathcal{A}_{\mathrm{TV}}(\mu),
   \qquad
@@ -65,31 +64,31 @@ where $(\mathcal{R}_*\mu)(B) := \mu(\mathcal{R}(B))$ and $F_\nu(t) := \nu([0, t]
 \]
 
 \subsection*{Main results}
-Our first theorem shows that for every $r > 0$, the symmetric component $\frac{1}{2}(\mu + \mathcal{R}_*\mu)$ of any $f_r$-invariant probability measure is completely enslaved to its signed skew component $\frac{1}{2}(\mu - \mathcal{R}_*\mu)$.
+Our first theorem shows that for every $r \in (0, 4]$, the symmetrized component $\frac{1}{2}(\mu + \mathcal{R}_*\mu)$ of any $f_r$-invariant probability measure on $[0, 1]$ is uniquely determined by its signed skew component $\frac{1}{2}(\mu - \mathcal{R}_*\mu)$.
 
-\begin{theorem}[Universal odd-moment rigidity]\label{thm:moments}
-Let $r > 0$. For $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ and $k \ge 0$, denote the central moments around $1/2$ by $\mu_k := \int_{[0, 1]} (x - \frac{1}{2})^k\,d\mu(x)$.
+\begin{theorem}[Odd-moment rigidity on {$[0, 1]$}]\label{thm:moments}
+Let $r \in (0, 4]$. For $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ and $k \ge 0$, denote the $k$-th moment of $\mu$ about $1/2$ by $\mu_k := \int_{[0, 1]} (x - \frac{1}{2})^k\,d\mu(x)$.
 \begin{enumerate}
-  \item Setting $a := \frac{r - 2}{4}$, the central moments satisfy for every integer $k \ge 1$ the invertible triangular identity
+  \item Setting $a := \frac{r - 2}{4}$, the moments about $1/2$ satisfy for every integer $k \ge 1$ the invertible triangular identity
   \begin{equation}\label{eq:tri-rec}
     \mu_{2k} = (-r)^{-k}\left(\mu_k - a^k - \sum_{j=1}^{k-1} \binom{k}{j} a^{k-j}(-r)^j \mu_{2j}\right).
   \end{equation}
-  In particular, each even central moment $\mu_{2k}$ ($k \ge 1$) is an explicit polynomial in $(r, r^{-1})$ and affine linear function of solely the odd central moments $(\mu_1, \mu_3, \dots, \mu_{2k-1})$.
+  In particular, each even moment $\mu_{2k}$ ($k \ge 1$) about $1/2$ is an explicit polynomial in $(r, r^{-1})$ and affine function of solely the odd moments $(\mu_1, \mu_3, \dots, \mu_{2k-1})$ about $1/2$ (genuinely affine rather than homogeneous linear whenever $r \neq 2$; for instance, at $r = 4$ on $\mu^{(t)} := t\mu_4 + (1 - t)\delta_0 \in \mathcal{M}_{\mathrm{inv}}(f_4)$, $\mu^{(t)}_2 = \frac{1}{8} + \frac{1}{8}(1 - t) = \frac{1}{8} - \frac{1}{4}\mu^{(t)}_1$).
   \item Two invariant probability measures $\mu, \nu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ satisfy $\mu = \nu$ if and only if $\mu_{2j-1} = \nu_{2j-1}$ for all $j \ge 1$---equivalently, if and only if $\mu - \mathcal{R}_*\mu = \nu - \mathcal{R}_*\nu$.
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{thm:moments} relies specifically on the quadratic degree of $f_r$, and fails as soon as the degree rises to $4$.
+Theorem~\ref{thm:moments} relies specifically on the quadratic degree of $f_r$, and can fail on reflection-symmetric degree-$4$ polynomial self-maps of $[0, 1]$.
 
-\begin{proposition}[Failure of odd-moment rigidity at degree $4$]\label{prop:quartic}
-Consider the symmetric degree-$4$ polynomial map $g : [0, 1] \to [0, 1]$ given by
+\begin{proposition}[Failure of odd-moment rigidity on a symmetric degree-$4$ self-map]\label{prop:quartic}
+Consider the degree-$4$ polynomial self-map $g : [0, 1] \to [0, 1]$ given by
 \[
   g(x) := 16 x(1 - x)(1 - 2x)^2,
 \]
-which satisfies $g([0, 1]) = [0, 1]$, $g(0) = g(1) = 0$, and $g(1 - x) = g(x)$ for all $x \in [0, 1]$. There exist two distinct $g$-invariant Borel probability measures $\mu^{(1)} \neq \mu^{(2)}$ on $[0, 1]$ that are both reflection-symmetric ($\mathcal{R}_*\mu^{(i)} = \mu^{(i)}$, so $\mu^{(1)}_{2j-1} = \mu^{(2)}_{2j-1} = 0$ for all $j \ge 1$), with $\operatorname{supp}(\mu^{(1)}) = [0, 1]$ and $\operatorname{supp}(\mu^{(2)}) \subseteq [\frac{1}{4}, \frac{3}{4}]$.
+which satisfies $g([0, 1]) = [0, 1]$, $g(0) = g(1) = 0$, and $g(1 - x) = g(x)$ for all $x \in [0, 1]$. There exist two distinct $g$-invariant Borel probability measures $\mu^{(1)} \neq \mu^{(2)}$ on $[0, 1]$ that are both reflection-symmetric ($\mathcal{R}_*\mu^{(i)} = \mu^{(i)}$, so $\mu^{(1)}_{2j-1} = \mu^{(2)}_{2j-1} = 0$ for all $j \ge 1$), with $\operatorname{supp}(\mu^{(1)}) = [0, 1]$, $\operatorname{supp}(\mu^{(2)}) \subseteq [\frac{1}{4}, \frac{3}{4}]$, and $\mu^{(2)}_2 \le \frac{1}{16} < \frac{1}{8} = \mu^{(1)}_2$.
 \end{proposition}
 
-Our second main result links Kolmogorov--Sinai metric entropy $h_\mu(f_r)$ directly to $\mathcal{A}_{\mathrm{TV}}(\mu)$, and deduces complete reflection singularity of periodic and zero-entropy states. Recall that for a finite Borel partition $\mathcal{Q}$ of $[0, 1]$, writing $H_\mu(\mathcal{Q}) := \sum_{Q \in \mathcal{Q}}\eta(\mu(Q))$ with $\eta(0) := 0$ and $\eta(t) := -t\ln t$ ($t > 0$), one defines
+Our second main result links Kolmogorov--Sinai metric entropy $h_\mu(f_r)$ directly to $\mathcal{A}_{\mathrm{TV}}(\mu)$, and deduces mutual singularity of $\mu$ and $\mathcal{R}_*\mu$ across periodic and zero-entropy regimes. For a finite Borel partition $\mathcal{Q}$ of $[0, 1]$, writing $H_\mu(\mathcal{Q}) := \sum_{Q \in \mathcal{Q}}\eta(\mu(Q))$ with $\eta(0) := 0$ and $\eta(t) := -t\ln t$ ($t > 0$), recall
 \[
   h_\mu(f_r, \mathcal{Q}) := \lim_{n\to\infty}\frac{1}{n}H_\mu\!\left(\bigvee_{j=0}^{n-1}f_r^{-j}\mathcal{Q}\right),
   \qquad
@@ -102,9 +101,10 @@ Let $r \in (0, 4]$ and put $\mathcal{P} := \{[0, \frac{1}{2}), \{\frac{1}{2}\}, 
   \item \emph{Entropy--asymmetry inequality:} For every $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$,
   \begin{equation}\label{eq:ent-asym}
     h_\mu(f_r) \;\ge\; h_\mu(f_r, \mathcal{P})
-    \;\ge\; (\ln 2)\Bigl(1 - \mu\bigl(\{\tfrac{1}{2}\}\bigr) - \mathcal{A}_{\mathrm{TV}}(\mu)\Bigr).
+    \;\ge\; (\ln 2)\Bigl(1 - \mu\bigl(\{\tfrac{1}{2}\}\bigr) - \mathcal{A}_{\mathrm{TV}}(\mu)\Bigr),
   \end{equation}
-  \item \emph{Periodic reflection disjointness:} Setting $\operatorname{Per}(f_r) := \bigcup_{p \ge 1}\{x \in [0, 1] : f_r^{\circ p}(x) = x\}$ for any $r > 0$, we have
+  or equivalently $\mathcal{A}_{\mathrm{TV}}(\mu) \ge 1 - \mu(\{\frac{1}{2}\}) - h_\mu(f_r)/\ln 2 \ge 1 - \mu(\{\frac{1}{2}\}) - h_{\mathrm{top}}(f_r)/\ln 2$.
+  \item \emph{Periodic reflection disjointness:} Setting $\operatorname{Per}(f_r) := \bigcup_{p \ge 1}\{x \in [0, 1] : f_r^{\circ p}(x) = x\}$ for $r \in (0, 4]$, we have
   \[
     \operatorname{Per}(f_r) \cap \mathcal{R}\bigl(\operatorname{Per}(f_r)\bigr)
     = \begin{cases}
@@ -113,20 +113,20 @@ Let $r \in (0, 4]$ and put $\mathcal{P} := \{[0, \frac{1}{2}), \{\frac{1}{2}\}, 
       \end{cases}
   \]
   Hence every periodic orbit $\mathcal{O}$ of minimal period $p \ge 1$, equipped with $\mu_{\mathcal{O}} := \frac{1}{p}\sum_{x \in \mathcal{O}}\delta_x$, satisfies $\mathcal{A}_{\mathrm{TV}}(\mu_{\mathcal{O}}) = 1 - \frac{1}{p}$ if $\frac{1}{2} \in \mathcal{O}$ and $\mathcal{A}_{\mathrm{TV}}(\mu_{\mathcal{O}}) = 1$ otherwise; whenever $\frac{1}{2} \notin \operatorname{Per}(f_r)$ (in particular at $r = 4$), every purely atomic $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ obeys $\mathcal{A}_{\mathrm{TV}}(\mu) = 1$.
-  \item \emph{Zero-entropy mutual singularity:} If $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ satisfies $h_\mu(f_r) = 0$ and $\frac{1}{2} \notin \operatorname{Per}(f_r)$, then $\mu(\{\frac{1}{2}\}) = 0$ and $\mathcal{A}_{\mathrm{TV}}(\mu) = 1$ ($\mu \perp \mathcal{R}_*\mu$). Across the zero-topological-entropy regime $I_0 := \{r \in (0, 4] : h_{\mathrm{top}}(f_r) = 0\} = (0, r_\infty]$,
+  \item \emph{Zero-entropy mutual singularity:} For any $r \in (0, 4]$, if $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ satisfies $h_\mu(f_r) = 0$ and $\frac{1}{2} \notin \operatorname{Per}(f_r)$, then $\mu(\{\frac{1}{2}\}) = 0$ and $\mathcal{A}_{\mathrm{TV}}(\mu) = 1$ ($\mu \perp \mathcal{R}_*\mu$); if instead $h_\mu(f_r) = 0$ and $\frac{1}{2} \in \operatorname{Per}(f_r)$ has minimal period $p \ge 1$, then $\mathcal{A}_{\mathrm{TV}}(\mu) \ge 1 - \frac{1}{p}$ with equality at $\mu_{\mathcal{O}_c}$. Combining these inequalities with the classical unimodal period-doubling theorem on $I_0 := \{r \in (0, 4] : h_{\mathrm{top}}(f_r) = 0\} = (0, r_\infty]$ (namely that every cycle in $I_0$ has period $2^m$ and $\frac{1}{2} \notin \operatorname{Per}(f_{r_\infty})$~\cite{Singer,ColletEckmann,deMeloVanStrien}) gives
   \[
     \Delta_{\mathrm{TV}}(r) = \begin{cases}
-      1 - \dfrac{1}{p} & \text{if } \tfrac{1}{2} \in \operatorname{Per}(f_r) \text{ with minimal period } p = 2^m \; (m \ge 0),\\[6pt]
-      1 & \text{for all other } r \in (0, r_\infty].
+      1 - 2^{-m} & \text{if } \tfrac{1}{2} \in \operatorname{Per}(f_r) \text{ with minimal period } 2^m \; (m \ge 0),\\
+      1 & \text{for all other } r \in (0, r_\infty],
     \end{cases}
   \]
-  In particular, at $r = r_\infty$, every invariant probability measure (including the singular-continuous Feigenbaum Cantor measure) satisfies $\mathcal{A}_{\mathrm{TV}}(\mu) = 1$.
+  including $\mathcal{A}_{\mathrm{TV}}(\mu) = 1$ for every $\mu \in \mathcal{M}_{\mathrm{inv}}(f_{r_\infty})$ at the Feigenbaum parameter $r = r_\infty$.
 \end{enumerate}
 \end{theorem}
 
-Our third main theorem maps the global phase diagram of $\Delta_{\mathrm{TV}}(r)$ and $\Delta_{W_1}(r)$, proves an explicit critical-orbit cascade barrier $\Delta_{\mathrm{TV}}(r) \ge \frac{1}{32}\sqrt{4 - r}$ throughout the chaotic regime, and establishes a measure-free characterization of full chaos at $r = 4$.
+Our third main theorem gives exact formulas for $\Delta_{\mathrm{TV}}(r)$ and $\Delta_{W_1}(r)$ on $(0, 3]$, establishes an explicit post-critical lower bound $\Delta_{\mathrm{TV}}(r) \ge \frac{1}{32}\sqrt{4 - r}$ across $[3, 4]$, and characterizes $r \in \{2, 4\}$ via closed invariant sets and reflection-symmetric invariant measures.
 
-\begin{theorem}[Phase diagram, $\sqrt{4 - r}$ barrier, and full chaos at $r = 4$]\label{thm:phase}
+\begin{theorem}[Pre-chaotic formulas, $\sqrt{4 - r}$ lower bound, and rigidity at $r \in \{2, 4\}$]\label{thm:phase}
 \leavevmode
 \begin{enumerate}
   \item \emph{Exact formulas on $(0, 3]$:} We have $\Delta_{\mathrm{TV}}(2) = 0$ and $\Delta_{\mathrm{TV}}(r) = 1$ for all $r \in (0, 3] \setminus \{2\}$, while
@@ -136,31 +136,31 @@ Our third main theorem maps the global phase diagram of $\Delta_{\mathrm{TV}}(r)
       \bigl|1 - \tfrac{2}{r}\bigr| & \text{for } r \in [1, 3].
     \end{cases}
   \]
-  \item \emph{Critical-orbit cascade and $\sqrt{4 - r}$ barrier on $(2, 4)$:} Fix $r \in (2, 4)$, denote the critical orbit by $c_k(r) := f_r^{\circ k}(\frac{1}{2})$ ($k \ge 0$), and put $a_0 := 1 - \frac{r}{4} \in (0, \frac{1}{2})$ and $a_k := f_r^{\circ k}(a_0) = c_{k+1}(r)$ for $k \ge 1$. There exists a least integer $N(r) \ge 1$ with $a_{N(r)} \ge \frac{1}{2}$, and every $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ satisfies
+  \item \emph{Critical-orbit cascade and $\sqrt{4 - r}$ lower bound on $(2, 4]$:} Fix $r \in (2, 4)$, denote the critical orbit by $c_k(r) := f_r^{\circ k}(\frac{1}{2})$ ($k \ge 0$), and put $a_0 := 1 - \frac{r}{4} \in (0, \frac{1}{2})$ and $a_k := f_r^{\circ k}(a_0) = c_{k+1}(r)$ for $k \ge 1$. There exists a least integer $N(r) \ge 1$ with $a_{N(r)} \ge \frac{1}{2}$, and every $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ satisfies
   \begin{equation}\label{eq:cascade}
     \mathcal{A}_{\mathrm{TV}}(\mu) \;\ge\; \begin{cases}
       \dfrac{1}{2^{N(r)+1} - 1} & \text{if } c_{N(r)+1}(r) > \dfrac{1}{2},\\[10pt]
       \dfrac{N(r)}{\bigl(N(r) + 1\bigr)\bigl(2^{N(r)+1} - 1\bigr)} & \text{if } c_{N(r)+1}(r) = \dfrac{1}{2}.
     \end{cases}
   \end{equation}
-  Consequently, for all $r \in [3, 4]$,
+  Consequently, for all $r \in [3, 4]$, one has the lower bound
   \begin{equation}\label{eq:sqrt-bound}
     \Delta_{\mathrm{TV}}(r) \;\ge\; \frac{\sqrt{4 - r}}{32}.
   \end{equation}
-  \item \emph{Measure-free characterization of $r = 4$ and $\mu_4$:} For $r \in (0, 4]$:
+  \item \emph{Closed-set existence and measure uniqueness at $r \in \{2, 4\}$:} For $r \in (0, 4]$:
   \begin{enumerate}
-    \item A nonempty closed set $K \subseteq [0, 1]$ satisfies $f_r(K) = K$ and $\mathcal{R}(K) = K$ if and only if $(r, K) = (2, \{\frac{1}{2}\})$ or $r = 4$.
-    \item $\mathcal{M}_{\mathrm{inv}}(f_r)$ admits a reflection-symmetric measure ($\mathcal{A}_{\mathrm{TV}}(\mu) = 0$) if and only if $r \in \{2, 4\}$. At $r = 2$, the unique such measure is $\delta_{1/2}$ ($h_{\delta_{1/2}}(f_2) = 0$). At $r = 4$, without assuming absolute continuity or ergodicity, the \emph{unique} reflection-symmetric $f_4$-invariant Borel probability measure on $[0, 1]$ is the arcsine measure $\mu_4$ in~\eqref{eq:arcsine}, and~\eqref{eq:ent-asym} forces $h_{\mu_4}(f_4) = h_{\mathrm{top}}(f_4) = \ln 2$.
+    \item There exists a nonempty closed set $K \subseteq [0, 1]$ satisfying $f_r(K) = K$ and $\mathcal{R}(K) = K$ if and only if $r \in \{2, 4\}$. At $r = 2$, $K = \{\frac{1}{2}\}$ is the unique such closed set; at $r = 4$, $K = [0, 1]$ is a witness (whereas $\{\frac{1}{2}\}$ is reflection-symmetric with $f_4(\{\frac{1}{2}\}) = \{1\} \neq \{\frac{1}{2}\}$).
+    \item $\mathcal{M}_{\mathrm{inv}}(f_r)$ admits a reflection-symmetric measure ($\mathcal{A}_{\mathrm{TV}}(\mu) = 0$) if and only if $r \in \{2, 4\}$. At $r = 2$, the unique such measure is $\delta_{1/2}$ ($h_{\delta_{1/2}}(f_2) = 0$). At $r = 4$, without assuming absolute continuity or ergodicity, the \emph{unique} reflection-symmetric $f_4$-invariant Borel probability measure on $[0, 1]$ is the arcsine measure $\mu_4$ in~\eqref{eq:arcsine}, and~\eqref{eq:ent-asym} together with $2$-lap counting~\cite{MisiurewiczSZ} yields $h_{\mu_4}(f_4) = h_{\mathrm{top}}(f_4) = \ln 2$.
   \end{enumerate}
 \end{enumerate}
 \end{theorem}
 
-Table~\ref{tab:regimes} summarizes the behavior of $\Delta_{\mathrm{TV}}(r)$ across $(0, 4]$.
+Table~\ref{tab:regimes} summarizes $\Delta_{\mathrm{TV}}(r)$ across $(0, 4]$ (note that~\eqref{eq:sqrt-bound} on $(r_\infty, 4)$ is a lower bound; whether $\Delta_{\mathrm{TV}}(r) = \Theta(\sqrt{4 - r})$ as $r \to 4^-$ remains open).
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
-\caption{Phase diagram of minimal reflection asymmetry $\Delta_{\mathrm{TV}}(r)$ across $r \in (0, 4]$.}\label{tab:regimes}
-\begin{tabular}{@{}llll@{}}
+\caption{Behavior of minimal total-variation reflection asymmetry $\Delta_{\mathrm{TV}}(r)$ across $r \in (0, 4]$.}\label{tab:regimes}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
 \toprule
 Parameter $r$ & Dynamical phase & $\Delta_{\mathrm{TV}}(r)$ & Symmetric $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ \\
 \midrule
@@ -169,16 +169,18 @@ $2$ & Superattracting $1$-cycle & $0$ (exact) & Unique: $\delta_{1/2}$ ($h = 0$)
 $(2, 3]$ & Period-$1$ spiral regime & $1$ (exact) & None \\
 $R_m \in (3, r_\infty)$ & Superattracting $2^m$-cycle & $1 - 2^{-m}$ (exact) & None \\
 $(3, r_\infty] \setminus \{R_m\}$ & Cascade \& Feigenbaum $r_\infty$ & $1$ (exact) & None \\
-$(r_\infty, 4)$ & Chaotic / windows & $\ge \frac{1}{32}\sqrt{4-r} > 0$ & None \\
+$(r_\infty, 4)$ & Chaotic / periodic windows & $\ge \frac{1}{32}\sqrt{4-r} > 0$ (bound) & None \\
 $4$ & Surjective full chaos & $0$ (exact) & Unique: $\mu_4$ ($h = \ln 2$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection*{Relation to prior literature and non-circularity}
-Standard treatments of $f_4(x) = 4x(1 - x)$ derive $\mu_4$ via Ulam and von Neumann's trigonometric conjugacy $x = \sin^2(\frac{\pi}{2}\theta)$ to the tent map~\cite{UlamVonNeumann,ColletEckmann,deMeloVanStrien}, establishing uniqueness of $\mu_4$ either within the subclass of absolutely continuous invariant measures or as the unique measure of maximal entropy $\ln 2$~\cite{HofbauerKeller}. Theorem~\ref{thm:phase}(3b) removes both absolute continuity and entropy assumptions, proving that among all uncountably many Borel $f_4$-invariant measures, reflection symmetry alone singles out $\mu_4$. No step in our proofs for $f_r$ uses the conjugacy $x = \sin^2(\frac{\pi}{2}\theta)$: invariance of $\mu_4$, its moments, and $h_{\mu_4}(f_4) = h_{\mathrm{top}}(f_4) = \ln 2$ are proved directly by polynomial change of variables, integration by parts, ordinary generating functions, and~\eqref{eq:ent-asym}.
-
-In complex dynamics, Bessis, Mehta, and Moussa~\cite{BMM} and Barnsley, Geronimo, and Harrington~\cite{BGH} studied orthogonal polynomials for the single \emph{balanced} Brolin--Lyubich equilibrium measure on the complex Julia set $J(z^2 + c) \subset \mathbb{C}$. For $r \in (0, 4)$, $J(f_r)$ is not contained in $\mathbb{R}$, and real invariant measures $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ are not balanced (even at $r = 4$, only $\mu_4$ is balanced). Theorem~\ref{thm:moments} instead applies to the entire real simplex $\mathcal{M}_{\mathrm{inv}}(f_r)$, while Theorem~\ref{thm:entropy} establishes~\eqref{eq:ent-asym} directly from finite-partition Shannon entropy without Rokhlin disintegration~\cite{Rokhlin}.
+\subsection*{Relation to entropy-deficit bounds, balanced inverse-branch measures, and external inputs}
+Two direct comparisons clarify how Theorems~\ref{thm:moments}--\ref{thm:phase} relate to classical one-dimensional ergodic theory:
+\begin{enumerate}
+  \item \emph{Cascade lower bound versus the topological-entropy deficit:} Rearranging~\eqref{eq:ent-asym} gives the entropy-deficit lower bound $\mathcal{A}_{\mathrm{TV}}(\mu) \ge 1 - \mu(\{\frac{1}{2}\}) - h_\mu(f_r)/\ln 2 \ge 1 - \mu(\{\frac{1}{2}\}) - h_{\mathrm{top}}(f_r)/\ln 2$ (where $h_{\mathrm{top}}(f_r) = \lim_{n\to\infty}\frac{1}{n}\ln\operatorname{laps}(f_r^{\circ n}) \le \ln 2$ by Misiurewicz--Szlenk lap theory~\cite{MisiurewiczSZ}). On $(0, r_\infty]$ where $h_{\mathrm{top}}(f_r) = 0$, the entropy-deficit bound is sharp and strictly stronger than~\eqref{eq:sqrt-bound}. Near $r = 4^-$, however, $h_{\mathrm{top}}(f_r) \to \ln 2$ (and extracting a quantitative positive gap $\ln 2 - h_{\mathrm{top}}(f_r)$ requires external kneading/Milnor--Thurston estimates, while superattracting windows inside $(r_\infty, 4)$ also carry $\mu(\{\frac{1}{2}\}) = \frac{1}{p} > 0$); by contrast, the post-critical preimage cascade in Theorem~\ref{thm:phase}(2) yields the explicit elementary bound $\Delta_{\mathrm{TV}}(r) \ge \frac{1}{32}\sqrt{4 - r} > 0$ across all $r \in [3, 4)$ and all $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ without invoking topological-entropy continuity.
+  \item \emph{Arcsine uniqueness and balanced inverse-branch measures:} Standard textbook derivations of $\mu_4$ rely on Ulam and von Neumann's conjugacy $x = \sin^2(\frac{\pi}{2}\theta)$ to the tent map~\cite{UlamVonNeumann,ColletEckmann,deMeloVanStrien}, characterizing $\mu_4$ either among absolutely continuous invariant measures or as the unique measure of maximal entropy $\ln 2$~\cite{HofbauerKeller}. From the viewpoint of balanced measures on Julia sets~\cite{BMM,BGH}, observe that at $r = 4$ the two inverse branches $f_{4,\pm}^{-1}(y) := \frac{1}{2}(1 \pm \sqrt{1 - y})$ on $[0, 1]$ satisfy $f_{4,+}^{-1} = \mathcal{R} \circ f_{4,-}^{-1}$; since $\mu(\{\frac{1}{2}\}) = 0$ for every $\mu \in \mathcal{M}_{\mathrm{inv}}(f_4)$ by~\eqref{eq:atoms-per}, a measure $\mu$ satisfies both $(f_4)_*\mu = \mu$ and $\mathcal{R}_*\mu = \mu$ if and only if $\mu([0, t]) = \mu(f_{4,-}^{-1}(f_4([0, t]))) = \frac{1}{2}\mu(f_4^{-1}(f_4([0, t]))) = \frac{1}{2}\mu(f_4([0, t]))$ for $t \in [0, \frac{1}{2}]$, i.e., if and only if $\mu = \frac{1}{2}(f_{4,-}^{-1})_*\mu + \frac{1}{2}(f_{4,+}^{-1})_*\mu$ is the equal-weight balanced measure of $f_4$. Theorem~\ref{thm:moments} proves uniqueness of this balanced law (and more generally injectivity of $\mu \mapsto \mu - \mathcal{R}_*\mu$ on the entire unbalanced real simplex $\mathcal{M}_{\mathrm{inv}}(f_r)$ for every $r \in (0, 4]$) purely by triangular polynomial moments without potential theory, transfer-operator spectral gaps, or Rokhlin disintegration~\cite{Rokhlin}.
+\end{enumerate}
 
 \section{Odd-Moment Rigidity and the Quartic Counterexample}
 
@@ -194,21 +196,19 @@ For any $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ and integer $k \ge 1$, $f_r$-i
         = \int_{[0, 1]} (a - r u^2)^k\,d\mu(x)
         = \sum_{j=0}^k \binom{k}{j} a^{k-j}(-r)^j \mu_{2j}.
 \]
-Since $\mu_0 = 1$ and $(-r)^k \neq 0$, solving for the $j = k$ term gives~\eqref{eq:tri-rec}. We verify by strong induction on $k \ge 1$ that $\mu_{2k}$ is an affine linear function of $(\mu_1, \mu_3, \dots, \mu_{2k-1})$ with coefficients in $\mathbb{Q}[r, r^{-1}]$. For $k = 1$,~\eqref{eq:tri-rec} reads $\mu_2 = \frac{r - 2}{4r} - \frac{1}{r}\mu_1$. Fix $k \ge 2$ and assume the claim holds for all $1 \le j \le k - 1$. In~\eqref{eq:tri-rec}, every $\mu_{2j}$ ($1 \le j \le k - 1$) is by hypothesis an affine combination of $(\mu_1, \mu_3, \dots, \mu_{2k-3})$. For the term $\mu_k$: if $k$ is odd, $\mu_k$ is itself one of $(\mu_1, \mu_3, \dots, \mu_{2k-1})$; if $k = 2m$ is even, then $1 \le m \le k - 1$ (since $k \ge 2$), so by the induction hypothesis at index $m$, $\mu_k = \mu_{2m}$ is an affine combination of $(\mu_1, \mu_3, \dots, \mu_{2m-1}) \subseteq (\mu_1, \mu_3, \dots, \mu_{2k-3})$. This proves (1).
+Since $\mu_0 = 1$ and $(-r)^k \neq 0$, solving for the $j = k$ term gives~\eqref{eq:tri-rec}. We verify by strong induction on $k \ge 1$ that $\mu_{2k}$ is an affine function of $(\mu_1, \mu_3, \dots, \mu_{2k-1})$ with coefficients in $\mathbb{Q}[r, r^{-1}]$. For $k = 1$,~\eqref{eq:tri-rec} reads $\mu_2 = \frac{r - 2}{4r} - \frac{1}{r}\mu_1$ (whose constant term $\frac{r-2}{4r}$ is nonzero for all $r \neq 2$; on $\mu^{(t)} = t\mu_4 + (1 - t)\delta_0$ at $r = 4$, $\mu^{(t)}_1 = -\frac{1}{2}(1 - t)$ and $\mu^{(t)}_2 = \frac{1}{8}t + \frac{1}{4}(1 - t) = \frac{1}{8} - \frac{1}{4}\mu^{(t)}_1$). Fix $k \ge 2$ and assume the claim holds for all $1 \le j \le k - 1$. In~\eqref{eq:tri-rec}, every $\mu_{2j}$ ($1 \le j \le k - 1$) is by hypothesis an affine combination of $(\mu_1, \mu_3, \dots, \mu_{2k-3})$. For the term $\mu_k$: if $k$ is odd, $\mu_k$ is itself one of $(\mu_1, \mu_3, \dots, \mu_{2k-1})$; if $k = 2m$ is even, then $1 \le m \le k - 1$ (since $k \ge 2$), so by the induction hypothesis at index $m$, $\mu_k = \mu_{2m}$ is an affine combination of $(\mu_1, \mu_3, \dots, \mu_{2m-1}) \subseteq (\mu_1, \mu_3, \dots, \mu_{2k-3})$. This proves (1).
 
-For (2), note that $\mathcal{R}(x) - \frac{1}{2} = -(x - \frac{1}{2})$ gives $\int_{[0,1]}(x - \frac{1}{2})^{2j-1}\,d(\mu - \mathcal{R}_*\mu)(x) = 2\mu_{2j-1}$, so $\mu - \mathcal{R}_*\mu = \nu - \mathcal{R}_*\nu$ implies $\mu_{2j-1} = \nu_{2j-1}$ for all $j \ge 1$. Conversely, suppose $\mu, \nu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ satisfy $\mu_{2j-1} = \nu_{2j-1}$ for all $j \ge 1$. By (1), $\mu_{2k} = \nu_{2k}$ for all $k \ge 1$, and $\mu_0 = \nu_0 = 1$, so $\int_{[0, 1]} P\,d\mu = \int_{[0, 1]} P\,d\nu$ for every polynomial $P \in \mathbb{R}[x]$. Given $\phi \in C([0, 1])$ and $\varepsilon > 0$, Bernstein's theorem provides $P \in \mathbb{R}[x]$ with $\|\phi - P\|_\infty < \varepsilon$, whence $|\int \phi\,d\mu - \int \phi\,d\nu| \le \int |\phi - P|\,d\mu + \int |P - \phi|\,d\nu < 2\varepsilon$; letting $\varepsilon \downarrow 0$ gives $\int \phi\,d\mu = \int \phi\,d\nu$ for all $\phi \in C([0, 1])$. For any $t \in [0, 1)$ and $\delta \in (0, 1 - t)$, letting $\phi_\delta \in C([0, 1])$ equal $1$ on $[0, t]$, $0$ on $[t + \delta, 1]$, and be affine on $[t, t + \delta]$, we have $\mathbf{1}_{[0, t]} \le \phi_\delta \le \mathbf{1}_{[0, t + \delta]}$, so $\mu([0, t]) \le \int \phi_\delta\,d\mu = \int \phi_\delta\,d\nu \le \nu([0, t + \delta])$. Letting $\delta \downarrow 0$ gives $\mu([0, t]) \le \nu([0, t])$ by right-continuity, and symmetrically $\nu([0, t]) \le \mu([0, t])$ for all $t \in [0, 1]$. Since $\{[0, t] : t \in [0, 1]\}$ is a $\pi$-system generating $\mathcal{B}([0, 1])$, we conclude $\mu = \nu$ (and hence $\mu - \mathcal{R}_*\mu = \nu - \mathcal{R}_*\nu$).
+For (2), note that $\mathcal{R}(x) - \frac{1}{2} = -(x - \frac{1}{2})$ gives $\int_{[0,1]}(x - \frac{1}{2})^{2j-1}\,d(\mu - \mathcal{R}_*\mu)(x) = 2\mu_{2j-1}$, so $\mu - \mathcal{R}_*\mu = \nu - \mathcal{R}_*\nu$ implies $\mu_{2j-1} = \nu_{2j-1}$ for all $j \ge 1$. Conversely, suppose $\mu, \nu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ satisfy $\mu_{2j-1} = \nu_{2j-1}$ for all $j \ge 1$. By (1), $\mu_{2k} = \nu_{2k}$ for all $k \ge 1$, and $\mu_0 = \nu_0 = 1$, so $\int_{[0, 1]} P\,d\mu = \int_{[0, 1]} P\,d\nu$ for every polynomial $P \in \mathbb{R}[x]$. Given $\phi \in C([0, 1])$ and $\varepsilon > 0$, Bernstein's theorem provides $P \in \mathbb{R}[x]$ with $\|\phi - P\|_\infty < \varepsilon$, whence $|\int \phi\,d\mu - \int \phi\,d\nu| < 2\varepsilon$; letting $\varepsilon \downarrow 0$ gives $\int \phi\,d\mu = \int \phi\,d\nu$ for all $\phi \in C([0, 1])$. For any $t \in [0, 1)$ and $\delta \in (0, 1 - t)$, letting $\phi_\delta \in C([0, 1])$ equal $1$ on $[0, t]$, $0$ on $[t + \delta, 1]$, and be affine on $[t, t + \delta]$ gives $\mu([0, t]) \le \int \phi_\delta\,d\mu = \int \phi_\delta\,d\nu \le \nu([0, t + \delta])$. Letting $\delta \downarrow 0$ gives $\mu([0, t]) = \nu([0, t])$ for all $t \in [0, 1]$ by right-continuity and symmetry, so $\mu = \nu$ on $\mathcal{B}([0, 1])$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:quartic}]
 Observe that $g(x) = 16 x(1 - x)(1 - 2x)^2 = f_4(f_4(x))$ has degree $4$, $g(0) = g(1) = 0$, $g([0, 1]) = [0, 1]$, and $g(1 - x) = g(x)$.
-First, let $\mu^{(1)} := \mu_4$ be the arcsine probability measure~\eqref{eq:arcsine}. As verified purely algebraically in the proof of Theorem~\ref{thm:phase}(3b) below, $\mathcal{R}_*\mu_4 = \mu_4$ and $(f_4)_*\mu_4 = \mu_4$, so $g_*\mu^{(1)} = (f_4)_*((f_4)_*\mu_4) = \mu^{(1)}$. Moreover, $\mu^{(1)}([\frac{1}{4}, \frac{3}{4}]) < 1$ because the density of $\mu_4$ is strictly positive on $(0, \frac{1}{4})$.
+First, let $\mu^{(1)} := \mu_4$ be the arcsine probability measure~\eqref{eq:arcsine}. As proved directly in Theorem~\ref{thm:phase}(3b) below, $\mathcal{R}_*\mu_4 = \mu_4$, $(f_4)_*\mu_4 = \mu_4$ (whence $g_*\mu^{(1)} = \mu^{(1)}$), $\operatorname{supp}(\mu^{(1)}) = [0, 1]$, and $\mu^{(1)}_2 = \binom{2}{1}16^{-1} = \frac{1}{8}$.
 
-Second, define $h : [0, 1] \to [0, 1]$ by $h(\theta) := \sin^2(\frac{\pi}{2}\theta)$ and define the $4$-branch tent map $\Lambda_4 : [0, 1] \to [0, 1]$ by $\Lambda_4(\theta) := 4\theta$ on $[0, \frac{1}{4}]$, $2 - 4\theta$ on $[\frac{1}{4}, \frac{1}{2}]$, $4\theta - 2$ on $[\frac{1}{2}, \frac{3}{4}]$, and $4 - 4\theta$ on $[\frac{3}{4}, 1]$. Applying $4\sin^2\alpha\cos^2\alpha = \sin^2(2\alpha)$ twice gives $g(h(\theta)) = \sin^2(2\pi\theta) = h(\Lambda_4(\theta))$ for all $\theta \in [0, 1]$, and $h(1 - \theta) = \cos^2(\frac{\pi}{2}\theta) = \mathcal{R}(h(\theta))$. Let $(D_k)_{k \ge 1}$ be i.i.d.\ uniform random variables taking values in $\{1, 2\}$ ($\mathbb{P}(D_k = 1) = \mathbb{P}(D_k = 2) = \frac{1}{2}$), and put $\Theta := \sum_{k=1}^\infty D_k 4^{-k}$. Since $1 \le D_k \le 2$, we have $\frac{1}{3} = \sum_{k=1}^\infty 4^{-k} \le \Theta \le 2\sum_{k=1}^\infty 4^{-k} = \frac{2}{3}$. Moreover, $1 - \Theta = \sum_{k=1}^\infty (3 - D_k)4^{-k} \stackrel{d}{=} \Theta$ because $(3 - D_k)_{k \ge 1}$ is also i.i.d.\ uniform on $\{1, 2\}$. Writing $\Theta = \frac{1}{4}D_1 + \frac{1}{4}\widetilde{\Theta}$ with $\widetilde{\Theta} := \sum_{k=1}^\infty D_{k+1}4^{-k} \stackrel{d}{=} \Theta$ independent of $D_1$: on $\{D_1 = 1\}$, $\Theta \in [\frac{1}{3}, \frac{5}{12}] \subset [\frac{1}{4}, \frac{1}{2}]$ and $\Lambda_4(\Theta) = 2 - 4\Theta = 1 - \widetilde{\Theta} \stackrel{d}{=} \Theta$; on $\{D_1 = 2\}$, $\Theta \in [\frac{7}{12}, \frac{2}{3}] \subset [\frac{1}{2}, \frac{3}{4}]$ and $\Lambda_4(\Theta) = 4\Theta - 2 = \widetilde{\Theta} \stackrel{d}{=} \Theta$. Thus $\Lambda_4(\Theta) \stackrel{d}{=} \Theta$. Setting $\nu := \operatorname{Law}(\Theta)$ and $\mu^{(2)} := h_*\nu$, we obtain $g_*\mu^{(2)} = (h \circ \Lambda_4)_*\nu = \mu^{(2)}$ and $\mathcal{R}_*\mu^{(2)} = h_*((1 - \mathrm{id})_*\nu) = \mu^{(2)}$, so $\mu^{(1)}_{2j-1} = \mu^{(2)}_{2j-1} = 0$ for all $j \ge 1$. Yet $\Theta \in [\frac{1}{3}, \frac{2}{3}]$ implies $h(\Theta) \in [\sin^2\frac{\pi}{6}, \sin^2\frac{\pi}{3}] = [\frac{1}{4}, \frac{3}{4}]$, so $\mu^{(2)}([\frac{1}{4}, \frac{3}{4}]) = 1 \neq \mu^{(1)}([\frac{1}{4}, \frac{3}{4}])$, proving $\mu^{(1)} \neq \mu^{(2)}$.
+Second, define $h : [0, 1] \to [0, 1]$ by $h(\theta) := \sin^2(\frac{\pi}{2}\theta)$ and define the $4$-branch tent map $\Lambda_4 : [0, 1] \to [0, 1]$ by $\Lambda_4(\theta) := 4\theta$ on $[0, \frac{1}{4}]$, $2 - 4\theta$ on $[\frac{1}{4}, \frac{1}{2}]$, $4\theta - 2$ on $[\frac{1}{2}, \frac{3}{4}]$, and $4 - 4\theta$ on $[\frac{3}{4}, 1]$. Applying $4\sin^2\alpha\cos^2\alpha = \sin^2(2\alpha)$ twice gives $g(h(\theta)) = \sin^2(2\pi\theta) = h(\Lambda_4(\theta))$ for all $\theta \in [0, 1]$, and $h(1 - \theta) = \cos^2(\frac{\pi}{2}\theta) = \mathcal{R}(h(\theta))$. Let $(D_k)_{k \ge 1}$ be i.i.d.\ uniform random variables in $\{1, 2\}$, and put $\Theta := \sum_{k=1}^\infty D_k 4^{-k} \in [\frac{1}{3}, \frac{2}{3}]$. Then $1 - \Theta = \sum_{k=1}^\infty (3 - D_k)4^{-k} \stackrel{d}{=} \Theta$. Writing $\Theta = \frac{1}{4}D_1 + \frac{1}{4}\widetilde{\Theta}$ with $\widetilde{\Theta} := \sum_{k=1}^\infty D_{k+1}4^{-k} \stackrel{d}{=} \Theta$ independent of $D_1$: on $\{D_1 = 1\}$, $\Theta \in [\frac{1}{3}, \frac{5}{12}] \subset [\frac{1}{4}, \frac{1}{2}]$ and $\Lambda_4(\Theta) = 2 - 4\Theta = 1 - \widetilde{\Theta} \stackrel{d}{=} \Theta$; on $\{D_1 = 2\}$, $\Theta \in [\frac{7}{12}, \frac{2}{3}] \subset [\frac{1}{2}, \frac{3}{4}]$ and $\Lambda_4(\Theta) = 4\Theta - 2 = \widetilde{\Theta} \stackrel{d}{=} \Theta$. Thus $\Lambda_4(\Theta) \stackrel{d}{=} \Theta$. Setting $\nu := \operatorname{Law}(\Theta)$ and $\mu^{(2)} := h_*\nu$, we obtain $g_*\mu^{(2)} = (h \circ \Lambda_4)_*\nu = \mu^{(2)}$ and $\mathcal{R}_*\mu^{(2)} = h_*((1 - \mathrm{id})_*\nu) = \mu^{(2)}$, so $\mu^{(1)}_{2j-1} = \mu^{(2)}_{2j-1} = 0$ for all $j \ge 1$. Because $\Theta \in [\frac{1}{3}, \frac{2}{3}]$, $h(\Theta) \in [\sin^2\frac{\pi}{6}, \sin^2\frac{\pi}{3}] = [\frac{1}{4}, \frac{3}{4}]$, so $\operatorname{supp}(\mu^{(2)}) \subseteq [\frac{1}{4}, \frac{3}{4}]$ and $|x - \frac{1}{2}| \le \frac{1}{4}$ $\mu^{(2)}$-a.s., giving $\mu^{(2)}_2 \le \frac{1}{16} < \frac{1}{8} = \mu^{(1)}_2$ and hence $\mu^{(1)} \neq \mu^{(2)}$.
 \end{proof}
 
 \section{The Entropy--Asymmetry Inequality and Zero-Entropy Regimes}
-
-We prepare the proof of Theorem~\ref{thm:entropy} with a concavity lemma for binary Shannon entropy.
 
 \begin{lemma}[Symmetrized binary entropy chord bound]\label{lem:chord}
 Define $\widetilde{H}(s) := \eta(\frac{1+s}{2}) + \eta(\frac{1-s}{2})$ for $s \in [0, 1]$, where $\eta(0) = 0$ and $\eta(t) = -t\ln t$ ($t > 0$). Then $\widetilde{H}(s) \ge (\ln 2)(1 - s)$ for all $s \in [0, 1]$.
@@ -245,7 +245,7 @@ where disjointness holds because the first union lies in $[0, \frac{1}{2})$ and 
 \]
 Thus $H_\mu(\mathcal{P} \mid \mathcal{Q}_m) \ge (\ln 2)(1 - \mu(\{\frac{1}{2}\}) - \mathcal{A}_{\mathrm{TV}}(\mu))$ for every $m \ge 1$. Averaging from $m = 1$ to $n - 1$ and letting $n \to \infty$ establishes~\eqref{eq:ent-asym}.
 
-\emph{(2) Periodic reflection disjointness.} Suppose $x \in \operatorname{Per}(f_r) \cap \mathcal{R}(\operatorname{Per}(f_r))$ ($r > 0$), so both $x$ and $1 - x$ are periodic, with finite orbits $\mathcal{O}_x$ and $\mathcal{O}_{1-x}$. Since $f_r(1 - x) = f_r(x) \in \mathcal{O}_x$, all forward iterates $f_r^{\circ k}(1 - x)$ ($k \ge 1$) lie in $\mathcal{O}_x$; choosing $k$ to be a period of $1 - x$ gives $1 - x \in \mathcal{O}_x$ and hence $\mathcal{O}_{1-x} = \mathcal{O}_x$. Because $f_r|_{\mathcal{O}_x} : \mathcal{O}_x \to \mathcal{O}_x$ is surjective on a finite set, it is injective, so $f_r(x) = f_r(1 - x)$ with $x, 1 - x \in \mathcal{O}_x$ forces $x = 1 - x$, i.e., $x = \frac{1}{2}$. For any periodic orbit $\mathcal{O}$ of minimal period $p \ge 1$, $\mathcal{O} \cap \mathcal{R}(\mathcal{O})$ is therefore $\{\frac{1}{2}\}$ if $\frac{1}{2} \in \mathcal{O}$ and $\emptyset$ otherwise; testing $B = \mathcal{O} \setminus \{\frac{1}{2}\}$ gives $\mathcal{A}_{\mathrm{TV}}(\mu_{\mathcal{O}}) = 1 - \frac{1}{p}$ if $\frac{1}{2} \in \mathcal{O}$ (as $\mathcal{A}_{\mathrm{TV}}(\mu_{\mathcal{O}}) \le 1 - \mu_{\mathcal{O}}(\{\frac{1}{2}\}) = 1 - \frac{1}{p}$) and $1$ otherwise.
+\emph{(2) Periodic reflection disjointness.} Suppose $x \in \operatorname{Per}(f_r) \cap \mathcal{R}(\operatorname{Per}(f_r))$ ($r \in (0, 4]$), so both $x$ and $1 - x$ are periodic, with finite orbits $\mathcal{O}_x$ and $\mathcal{O}_{1-x}$. Since $f_r(1 - x) = f_r(x) \in \mathcal{O}_x$, all forward iterates $f_r^{\circ k}(1 - x)$ ($k \ge 1$) lie in $\mathcal{O}_x$; choosing $k$ to be a period of $1 - x$ gives $1 - x \in \mathcal{O}_x$ and hence $\mathcal{O}_{1-x} = \mathcal{O}_x$. Because $f_r|_{\mathcal{O}_x} : \mathcal{O}_x \to \mathcal{O}_x$ is surjective on a finite set, it is injective, so $f_r(x) = f_r(1 - x)$ with $x, 1 - x \in \mathcal{O}_x$ forces $x = 1 - x$, i.e., $x = \frac{1}{2}$. For any periodic orbit $\mathcal{O}$ of minimal period $p \ge 1$, $\mathcal{O} \cap \mathcal{R}(\mathcal{O})$ is therefore $\{\frac{1}{2}\}$ if $\frac{1}{2} \in \mathcal{O}$ and $\emptyset$ otherwise; testing $B = \mathcal{O} \setminus \{\frac{1}{2}\}$ gives $\mathcal{A}_{\mathrm{TV}}(\mu_{\mathcal{O}}) = 1 - \frac{1}{p}$ if $\frac{1}{2} \in \mathcal{O}$ (as $\mathcal{A}_{\mathrm{TV}}(\mu_{\mathcal{O}}) \le 1 - \mu_{\mathcal{O}}(\{\frac{1}{2}\}) = 1 - \frac{1}{p}$) and $1$ otherwise.
 
 Next let $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ be any invariant measure and $x \in [0, 1]$ any point. By invariance, $\mu(\{f_r^{\circ(k+1)}(x)\}) = \mu(f_r^{-1}(\{f_r^{\circ(k+1)}(x)\})) \ge \mu(\{f_r^{\circ k}(x)\}) \ge \mu(\{x\})$ for all $k \ge 0$. If $x \notin \operatorname{Per}(f_r)$, there are two cases: if $\{f_r^{\circ k}(x) : k \ge 0\}$ is infinite, then $N\mu(\{x\}) \le 1$ for all $N \ge 1$, so $\mu(\{x\}) = 0$; if $\{f_r^{\circ k}(x) : k \ge 0\}$ is finite, then $x$ is strictly preperiodic, so let $y = f_r^{\circ m}(x)$ ($m \ge 1$) be the first iterate lying in the terminal cycle $\mathcal{C}$, and let $z := f_r^{\circ(m-1)}(x) \notin \mathcal{C}$ and $w \in \mathcal{C}$ be the point of $\mathcal{C}$ with $f_r(w) = y$. Since $z \neq w$ and $f_r(z) = f_r(w) = y$, we have $\mu(\{y\}) \ge \mu(\{z\}) + \mu(\{w\}) \ge \mu(\{x\}) + \mu(\{w\})$, while iterating around $\mathcal{C}$ gives $\mu(\{w\}) \ge \mu(\{y\})$, again forcing $\mu(\{x\}) = 0$. Thus
 \begin{equation}\label{eq:atoms-per}
@@ -253,19 +253,17 @@ Next let $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ be any invariant measure and 
 \end{equation}
 In particular, if $\frac{1}{2} \notin \operatorname{Per}(f_r)$ and $\mu$ is purely atomic, $\mu$ is concentrated on $E := \{x : \mu(\{x\}) > 0\} \subseteq \operatorname{Per}(f_r)$, which is disjoint from $\mathcal{R}(E) \subseteq \mathcal{R}(\operatorname{Per}(f_r))$, so $\mathcal{A}_{\mathrm{TV}}(\mu) \ge \mu(E) - \mu(\mathcal{R}(E)) = 1$. (At $r = 4$, $c_0(4) = \frac{1}{2} \mapsto 1 \mapsto 0 \mapsto 0$, so $\frac{1}{2} \notin \operatorname{Per}(f_4)$.)
 
-\emph{(3) Zero-entropy mutual singularity.} If $\frac{1}{2} \notin \operatorname{Per}(f_r)$, then $\mu(\{\frac{1}{2}\}) = 0$ by~\eqref{eq:atoms-per}; if $h_\mu(f_r) = 0$ as well,~\eqref{eq:ent-asym} gives $0 \ge (\ln 2)(1 - \mathcal{A}_{\mathrm{TV}}(\mu))$, so $\mathcal{A}_{\mathrm{TV}}(\mu) = 1$. Across $I_0 = \{r \in (0, 4] : h_{\mathrm{top}}(f_r) = 0\} = (0, r_\infty]$~\cite{ColletEckmann,deMeloVanStrien}, the variational inequality $h_\mu(f_r) \le h_{\mathrm{top}}(f_r) = 0$ gives $h_\mu(f_r) = 0$ for all $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$. If $\frac{1}{2} \notin \operatorname{Per}(f_r)$ (which includes $r = r_\infty$, since a superattracting period-$p$ cycle has derivative $0$ and persists as a hyperbolic attracting cycle on an open neighborhood of $r$), then $\Delta_{\mathrm{TV}}(r) = 1$. If $\frac{1}{2} \in \operatorname{Per}(f_r)$ with minimal period $p \ge 1$ (where $p = 2^m$ whenever $h_{\mathrm{top}}(f_r) = 0$~\cite{ColletEckmann}), the $p$ distinct points $c_0(r), \dots, c_{p-1}(r)$ satisfy $\mu(\{c_j(r)\}) \ge \mu(\{\frac{1}{2}\})$ for every $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$, so $p\,\mu(\{\frac{1}{2}\}) \le 1$, i.e., $\mu(\{\frac{1}{2}\}) \le \frac{1}{p}$. By~\eqref{eq:ent-asym}, $\mathcal{A}_{\mathrm{TV}}(\mu) \ge 1 - \mu(\{\frac{1}{2}\}) \ge 1 - \frac{1}{p}$, with equality at $\mu_{\mathcal{O}_c}$ by (2).
+\emph{(3) Zero-entropy mutual singularity.} If $\frac{1}{2} \notin \operatorname{Per}(f_r)$, then $\mu(\{\frac{1}{2}\}) = 0$ by~\eqref{eq:atoms-per}; if $h_\mu(f_r) = 0$ as well,~\eqref{eq:ent-asym} gives $0 \ge (\ln 2)(1 - \mathcal{A}_{\mathrm{TV}}(\mu))$, so $\mathcal{A}_{\mathrm{TV}}(\mu) = 1$. If instead $h_\mu(f_r) = 0$ and $\frac{1}{2} \in \operatorname{Per}(f_r)$ with minimal period $p \ge 1$, the $p$ distinct points $c_0(r), \dots, c_{p-1}(r)$ satisfy $\mu(\{c_j(r)\}) \ge \mu(\{\frac{1}{2}\})$ for every $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$, so $p\,\mu(\{\frac{1}{2}\}) \le 1$, i.e., $\mu(\{\frac{1}{2}\}) \le \frac{1}{p}$, and~\eqref{eq:ent-asym} gives $\mathcal{A}_{\mathrm{TV}}(\mu) \ge 1 - \mu(\{\frac{1}{2}\}) \ge 1 - \frac{1}{p}$, attained at $\mu_{\mathcal{O}_c}$ by~(2). Specializing to $I_0 = (0, r_\infty]$ via the variational bound $h_\mu(f_r) \le h_{\mathrm{top}}(f_r) = 0$ together with the external unimodal theorems of Singer, Collet--Eckmann, and de~Melo--van~Strien~\cite{Singer,ColletEckmann,deMeloVanStrien} (all cycles in $I_0$ have periods $p = 2^m$, and at $r = r_\infty$ the critical orbit is aperiodic on the Feigenbaum attractor so $\frac{1}{2} \notin \operatorname{Per}(f_{r_\infty})$) yields the stated formula for $\Delta_{\mathrm{TV}}(r)$ on $(0, r_\infty]$.
 \end{proof}
 
-\section{Phase Diagram, the \texorpdfstring{$\sqrt{4 - r}$}{sqrt(4-r)} Barrier, and Full Chaos at \texorpdfstring{$r = 4$}{r = 4}}
-
-We first classify all invariant probability measures in the pre-chaotic regime $r \in (0, 3]$ directly by elementary algebra.
+\section{Pre-Chaotic Formulas, the \texorpdfstring{$\sqrt{4 - r}$}{sqrt(4-r)} Lower Bound, and Rigidity at \texorpdfstring{$r \in \{2, 4\}$}{r in \{2, 4\}}}
 
 \begin{lemma}[Simplex of invariant measures on {$(0, 3]$}]\label{lem:r3}
 For $r \in (0, 1]$, $\mathcal{M}_{\mathrm{inv}}(f_r) = \{\delta_0\}$. For $r \in (1, 3]$, setting $x^* := 1 - \frac{1}{r}$, we have $\mathcal{M}_{\mathrm{inv}}(f_r) = \{p\delta_0 + (1 - p)\delta_{x^*} : p \in [0, 1]\}$.
 \end{lemma}
 
 \begin{proof}
-If $r \in (0, 1]$, then $0 \le f_r(x) = r x(1 - x) < x$ for all $x \in (0, 1]$, so $(f_r^{\circ n}(x))_{n \ge 0}$ decreases strictly to a fixed point in $[0, 1)$, which can only be $0$; thus $\lim_{n\to\infty}f_r^{\circ n}(x) = 0$ for all $x \in [0, 1]$.
+If $r \in (0, 1]$, then $0 \le f_r(x) = r x(1 - x) < x$ for all $x \in (0, 1]$, so $(f_r^{\circ n}(x))_{n \ge 0}$ decreases strictly to $0$ for all $x \in [0, 1]$.
 
 Suppose $r \in (1, 3]$. Direct expansion yields the polynomial factorization
 \begin{equation}\label{eq:f2-factor}
@@ -293,7 +291,7 @@ Now let $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$ and $\phi \in C([0, 1])$. Note
   \item If $r \in [2, 3]$, then $1 - x^* = \frac{1}{r} \le \frac{1}{2} \le 1 - \frac{1}{r} = x^*$. On $[0, \frac{1}{r})$, $[\frac{1}{r}, 1 - \frac{1}{r})$, and $[1 - \frac{1}{r}, 1)$, $|F_{\mu_p} - F_{\mathcal{R}_*\mu_p}|$ equals $p$, $|1 - 2p|$, and $p$, so $\mathcal{A}_{W_1}(\mu_p) = \frac{2p}{r} + (1 - \frac{2}{r})|1 - 2p|$. Being piecewise affine on $[0, \frac{1}{2}]$ and $[\frac{1}{2}, 1]$, its minimum is $\min(1 - \frac{2}{r}, \frac{1}{r}, 1) = 1 - \frac{2}{r}$ since $r \le 3 \iff 1 - \frac{2}{r} \le \frac{1}{r}$.
 \end{itemize}
 
-\emph{(2) Critical-orbit cascade and $\sqrt{4 - r}$ barrier on $(2, 4)$.} Fix $r \in (2, 4)$ and $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$, and set $\delta := \mathcal{A}_{\mathrm{TV}}(\mu)$. Put $a_0 := 1 - \frac{r}{4} = \frac{4 - r}{4} \in (0, \frac{1}{2})$ and $a_{k+1} := f_r(a_k)$ for $k \ge 0$; note $a_1 = f_r(1 - \frac{r}{4}) = f_r(\frac{r}{4}) = c_2(r)$, so $a_k = c_{k+1}(r)$ for all $k \ge 1$. Whenever $a_k \in (0, \frac{1}{2})$, $a_{k+1} = r a_k(1 - a_k) > \frac{r}{2}a_k$ with $\frac{r}{2} > 1$, so $(a_k)$ must exit $(0, \frac{1}{2})$ at a least index $N = N(r) \ge 1$ with $a_N \ge \frac{1}{2}$ and $a_0, \dots, a_{N-1} \in (0, \frac{1}{2})$.
+\emph{(2) Critical-orbit cascade and $\sqrt{4 - r}$ lower bound on $(2, 4]$.} Fix $r \in (2, 4)$ and $\mu \in \mathcal{M}_{\mathrm{inv}}(f_r)$, and set $\delta := \mathcal{A}_{\mathrm{TV}}(\mu)$. Put $a_0 := 1 - \frac{r}{4} = \frac{4 - r}{4} \in (0, \frac{1}{2})$ and $a_{k+1} := f_r(a_k)$ for $k \ge 0$; note $a_1 = f_r(1 - \frac{r}{4}) = f_r(\frac{r}{4}) = c_2(r)$, so $a_k = c_{k+1}(r)$ for all $k \ge 1$. Whenever $a_k \in (0, \frac{1}{2})$, $a_{k+1} = r a_k(1 - a_k) > \frac{r}{2}a_k$ with $\frac{r}{2} > 1$, so $(a_k)$ must exit $(0, \frac{1}{2})$ at a least index $N = N(r) \ge 1$ with $a_N \ge \frac{1}{2}$ and $a_0, \dots, a_{N-1} \in (0, \frac{1}{2})$.
 
 Define $(u_0, v_0) := (1, 0)$ and $(u_{k+1}, v_{k+1}) := (u_k + v_k, u_k + v_k + 1)$ for $0 \le k \le N - 1$; by induction, $u_k = 2^k - 1$ and $v_k = 2^k$ for all $1 \le k \le N$ (beginning with $u_1 = 1 = 2^1 - 1$ and $v_1 = 2 = 2^1$). We claim $\mu([0, a_k)) \le u_k \delta$ and $\mu((1 - a_k, 1]) \le v_k \delta$ for $0 \le k \le N$. At $k = 0$, $f_r([0, 1]) = [0, 1 - a_0]$ gives $\mu((1 - a_0, 1]) = 0$, so $\mu([0, a_0)) = |\mu([0, a_0)) - \mu((1 - a_0, 1])| \le \delta$. If the bounds hold for some $0 \le k \le N - 1$, then $a_k \in (0, \frac{1}{2})$ makes $[0, a_k)$ and $(1 - a_k, 1]$ disjoint, and unimodality of $f_r$ gives $f_r^{-1}([0, a_{k+1})) = [0, a_k) \sqcup (1 - a_k, 1]$. By $f_r$-invariance of $\mu$,
 \[
@@ -323,7 +321,7 @@ whence $r^{N-1} < 2 e^{6/5}/(4 - r)$. Put $u := 4 - r \in (0, 1]$, so $N - 1 < \
 \]
 Taking square roots gives $2^{N-1} < 4/\sqrt{4 - r}$, so $2^{N+1} - 1 < 16/\sqrt{4 - r}$; since $\frac{N}{N+1} \ge \frac{1}{2}$,~\eqref{eq:cascade} gives $\delta \ge \frac{1}{2}(2^{N+1} - 1)^{-1} > \sqrt{4 - r}/32$.
 
-\emph{(3) Dichotomy and full chaos at $r = 4$.} For (a), let $K \subseteq [0, 1]$ be nonempty and closed with $f_r(K) = K$ and $\mathcal{R}(K) = K$, and put $M := \max K$. Then $\min K = 1 - M \le M \implies M \ge \frac{1}{2}$, and $K \subseteq [1 - M, M]$. By concavity of $f_r$ and $f_r(1 - M) = f_r(M)$, $\min_{x \in K} f_r(x) = f_r(M) = r M(1 - M)$; since $f_r(K) = K$, this equals $\min K = 1 - M$, so $(1 - M)(r M - 1) = 0$. Also $M \in f_r(K) \subseteq [0, \frac{r}{4}]$. If $M = 1$, then $1 \le \frac{r}{4} \implies r = 4$; if $M = \frac{1}{r}$, then $\frac{1}{2} \le \frac{1}{r} \le \frac{r}{4} \implies r = 2$ and $M = \frac{1}{2}$, so $K = \{\frac{1}{2}\}$.
+\emph{(3) Closed-set existence and measure uniqueness at $r \in \{2, 4\}$.} For (a), suppose $K \subseteq [0, 1]$ is nonempty and closed with $f_r(K) = K$ and $\mathcal{R}(K) = K$, and put $M := \max K$. Then $\min K = 1 - M \le M \implies M \ge \frac{1}{2}$, and $K \subseteq [1 - M, M]$. By concavity of $f_r$ and $f_r(1 - M) = f_r(M)$, $\min_{x \in K} f_r(x) = f_r(M) = r M(1 - M)$; since $f_r(K) = K$, this equals $\min K = 1 - M$, so $(1 - M)(r M - 1) = 0$. Also $M \in f_r(K) \subseteq [0, \frac{r}{4}]$. If $M = 1$, then $1 \le \frac{r}{4} \implies r = 4$; if $M = \frac{1}{r}$, then $\frac{1}{2} \le \frac{1}{r} \le \frac{r}{4} \implies r = 2$ and $M = \frac{1}{2}$, forcing $K \subseteq [\frac{1}{2}, \frac{1}{2}] = \{\frac{1}{2}\}$. Conversely, at $r = 2$, $K = \{\frac{1}{2}\}$ satisfies $f_2(K) = K$ and $\mathcal{R}(K) = K$ uniquely, while at $r = 4$, $K = [0, 1]$ satisfies $f_4([0, 1]) = [0, 1]$ and $\mathcal{R}([0, 1]) = [0, 1]$ (whereas $\{\frac{1}{2}\}$ satisfies $\mathcal{R}(\{\frac{1}{2}\}) = \{\frac{1}{2}\}$ but $f_4(\{\frac{1}{2}\}) = \{1\} \neq \{\frac{1}{2}\}$).
 
 For (b), Parts (1) and (2) show $\Delta_{\mathrm{TV}}(r) > 0$ on $(0, 4) \setminus \{2\}$, while at $r = 2$ Lemma~\ref{lem:r3} gives $\delta_{1/2}$ as the unique symmetric invariant measure. At $r = 4$, first check directly that $\mu_4$ in~\eqref{eq:arcsine} lies in $\mathcal{M}_{\mathrm{inv}}(f_4)$: substituting $u = x - \frac{1}{2}$ gives $\mu_4([0, 1]) = \int_{-1/2}^{1/2}\frac{du}{\pi\sqrt{1/4 - u^2}} = \frac{1}{\pi}[\arcsin(2u)]_{-1/2}^{1/2} = 1$, $\mathcal{R}_*\mu_4 = \mu_4$ is immediate, and for any bounded Borel $\phi \ge 0$, substituting $y = 4x(1 - x) \in (0, 1)$ on $x \in (0, \frac{1}{2})$ gives $dy = 4(1 - 2x)\,dx$, $\sqrt{x(1 - x)} = \frac{1}{2}\sqrt{y}$, and $1 - 2x = \sqrt{1 - 4x(1 - x)} = \sqrt{1 - y}$, so $4(1 - 2x)\sqrt{x(1 - x)} = 2\sqrt{y(1 - y)}$ and
 \[
@@ -331,19 +329,30 @@ For (b), Parts (1) and (2) show $\Delta_{\mathrm{TV}}(r) > 0$ on $(0, 4) \setmin
   = 2\int_0^{1/2} \phi\bigl(4x(1 - x)\bigr)\frac{dx}{\pi\sqrt{x(1 - x)}}
   = \int_0^1 \phi(y)\,\mu_4(dy).
 \]
-Now let $\mu \in \mathcal{M}_{\mathrm{inv}}(f_4)$ be \emph{any} reflection-symmetric $f_4$-invariant Borel probability measure on $[0, 1]$. Then $\mu_{2j-1} = 0 = (\mu_4)_{2j-1}$ for all $j \ge 1$, so Theorem~\ref{thm:moments}(2) immediately forces $\mu = \mu_4$. (Explicitly, integrating $I_k := \int_{-1/2}^{1/2} u^{2k}(\pi\sqrt{1/4 - u^2})^{-1}\,du$ by parts via $u(1/4 - u^2)^{-1/2}\,du = -d\sqrt{1/4 - u^2}$ gives $I_k = (2k - 1)(\frac{1}{4}I_{k-1} - I_k)$, so $I_k = \binom{2k}{k}16^{-k}$, matching~\eqref{eq:tri-rec} at $r = 4, a = \frac{1}{2}$ via the generating-function identity
-\[
-  \sum_{j=0}^\infty \binom{2j}{j}\left(-\frac{1}{2}\right)^j
-  \sum_{n=j}^\infty \binom{n}{j}\left(\frac{w}{2}\right)^n
-  = \frac{1}{1 - w/2}\left(1 + \frac{w}{1 - w/2}\right)^{-1/2}
-  = \left(1 - \frac{w^2}{4}\right)^{-1/2},
-\]
-for $|w| < 2$.) Finally, since $\mu_4(\{\frac{1}{2}\}) = 0$ and $\mathcal{A}_{\mathrm{TV}}(\mu_4) = 0$, Theorem~\ref{thm:entropy}(1) gives $h_{\mu_4}(f_4) \ge h_{\mu_4}(f_4, \mathcal{P}) \ge \ln 2$. Conversely, $\bigcup_{j=0}^{n-1}f_4^{-j}(\{\frac{1}{2}\})$ has at most $\sum_{j=0}^{n-1}2^j = 2^n - 1$ points, dividing $[0, 1] \setminus \bigcup_{j=0}^{n-1}f_4^{-j}(\{\frac{1}{2}\})$ into at most $2^n$ intervals on each of which $x, f_4(x), \dots, f_4^{\circ(n-1)}(x)$ lie on a fixed side of $\frac{1}{2}$; since $\mu_4$ is non-atomic, concavity of $\eta$ gives $H_{\mu_4}(\mathcal{P}_n) \le 2^n\eta(2^{-n}) = n\ln 2$, while $f_4$ having $2$ monotone laps gives $h_{\mathrm{top}}(f_4) \le \ln 2$~\cite{MisiurewiczSZ}. Hence $\ln 2 \le h_{\mu_4}(f_4) \le h_{\mathrm{top}}(f_4) \le \ln 2$.
+Now let $\mu \in \mathcal{M}_{\mathrm{inv}}(f_4)$ be \emph{any} reflection-symmetric $f_4$-invariant Borel probability measure on $[0, 1]$. Then $\mu_{2j-1} = 0 = (\mu_4)_{2j-1}$ for all $j \ge 1$, so Theorem~\ref{thm:moments}(2) already completes the uniqueness proof $\mu = \mu_4$. (As a formal consistency check in $\mathbb{Q}[[w]]$, integrating $I_k := \int_{-1/2}^{1/2} u^{2k}(\pi\sqrt{1/4 - u^2})^{-1}\,du$ by parts via $u(1/4 - u^2)^{-1/2}\,du = -d\sqrt{1/4 - u^2}$ gives $I_k = (2k - 1)(\frac{1}{4}I_{k-1} - I_k)$, so $I_k = \binom{2k}{k}16^{-k}$; in the formal power-series ring $\mathbb{Q}[[w]]$, where the coefficient of $w^n$ involves only $0 \le j \le n$, one verifies $\sum_{n=0}^\infty (\sum_{j=0}^n \binom{n}{j}(\frac{1}{2})^{n-j}(-4)^j I_j)w^n = (1 - \frac{w}{2})^{-1/2}(1 + \frac{w}{2})^{-1/2} = (1 - \frac{w^2}{4})^{-1/2} = \sum_{k=0}^\infty I_k w^{2k}$, matching~\eqref{eq:tri-rec} at $r = 4, a = \frac{1}{2}$.) Finally, since $\mu_4(\{\frac{1}{2}\}) = 0$ and $\mathcal{A}_{\mathrm{TV}}(\mu_4) = 0$, Theorem~\ref{thm:entropy}(1) gives $h_{\mu_4}(f_4) \ge h_{\mu_4}(f_4, \mathcal{P}) \ge \ln 2$. Conversely, $\bigcup_{j=0}^{n-1}f_4^{-j}(\{\frac{1}{2}\})$ has at most $2^n - 1$ points, dividing $[0, 1] \setminus \bigcup_{j=0}^{n-1}f_4^{-j}(\{\frac{1}{2}\})$ into at most $2^n$ intervals; since $\mu_4$ is non-atomic, concavity of $\eta$ gives $H_{\mu_4}(\mathcal{P}_n) \le 2^n\eta(2^{-n}) = n\ln 2$, while $f_4$ having $2$ monotone laps gives $h_{\mathrm{top}}(f_4) \le \ln 2$~\cite{MisiurewiczSZ}, so $h_{\mu_4}(f_4) = h_{\mathrm{top}}(f_4) = \ln 2$.
 \end{proof}
 
-\begin{remark}[Ancillary verification]
-All proofs in this paper are completely self-contained pen-and-paper arguments. The standalone Python~3 script \code{anc/verify.py} (standard library only), archived at \href{https://doi.org/10.5281/zenodo.24909025}{\nolinkurl{doi:10.5281/zenodo.24909025}} and \url{https://github.com/tommac/logistic-asymmetry-chaos}, independently verifies the central-moment recurrences, generating-function identities, polynomial factorizations, binary-entropy concavity bound, critical-orbit cascade inequalities across $r \in [3, 4)$, and the degree-$4$ counterexample of Proposition~\ref{prop:quartic}.
+\begin{remark}[Verification scope and external-input ledger]
+Table~\ref{tab:log-verify} separates the analytical proofs and external unimodal citations in the text from the exact symbolic polynomial/formal-series checks and finite interval checks in the standalone Python~3 script \code{anc/verify.py} (standard library only, \code{RuntimeError}-guarded, replayed offline in \code{python:3.12.7-slim}), archived at \href{https://doi.org/10.5281/zenodo.25179574}{\nolinkurl{doi:10.5281/zenodo.25179574}} and \url{https://github.com/tommac/logistic-asymmetry-chaos}.
 \end{remark}
+
+\begin{table}[htbp]
+\centering
+\caption{Verification scope separating analytical proofs, external unimodal inputs, and exact symbolic or numerical checks in \texttt{anc/verify.py}.}\label{tab:log-verify}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+Result & Method in \code{anc/verify.py} & Exact scope and external-input boundary \\
+\midrule
+Theorem~\ref{thm:moments} \& Lemma~\ref{lem:r3} & Symbolic algebra in $\mathbb{Q}[r,u]$ \& $\mathbb{Q}[r,x]$ & Proves centering~\eqref{eq:center} and period-$2$ factorization~\eqref{eq:f2-factor} identically in polynomial rings; Bernstein moment determinacy is a pure paper proof. \\
+\addlinespace[3pt]
+Proposition~\ref{prop:quartic} & Symbolic $\mathbb{Q}[c]$ Chebyshev conjugacy + exact $\mathbb{Q}$ moments & Verifies $g(\frac{1-c}{2}) = \frac{1-T_4(c)}{2}$ in $\mathbb{Q}[c]$, computes exact infinite-digit moments $\mathbb{E}[(\Theta-\frac{1}{2})^{2m}] \in \mathbb{Q}$ ($2m \le 12$), and checks $\mu^{(2)}_2 \le \frac{1}{16} < \frac{1}{8} = \mu^{(1)}_2$. \\
+\addlinespace[3pt]
+Theorem~\ref{thm:entropy}(1)--(3) & Analytical proof + grid sanity check & Finite-partition proof of~\eqref{eq:ent-asym} and periodic disjointness are self-contained; specialization to $I_0 = (0, r_\infty]$ cites~\cite{Singer,ColletEckmann,deMeloVanStrien}. \\
+\addlinespace[3pt]
+Theorem~\ref{thm:phase}(2)--(3) & $\mathbb{Q}[x]$ Jacobian + $\mathbb{Q}[[w]]/(w^{20})$ + $5000$-point cascade check & Verifies $16x(1-x)(1-2x)^2 \equiv 4y(1-y)$ in $\mathbb{Q}[x]$ and Catalan series in $\mathbb{Q}[[w]]/(w^{20})$; general bound~\eqref{eq:sqrt-bound} is proved analytically and cross-checked on $5000$ log-spaced $r \in [3, 4)$. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{thebibliography}{99}
 
