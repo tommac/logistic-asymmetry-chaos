@@ -1,8 +1,8 @@
 $ python3 anc/verify.py
-[PASS] 1. Symbolic Q[r, u] centering identity and Q[t] affinity witness at r = 4 verified.
-[PASS] 2. Formal power-series Catalan identity in Q[[w]]/(w^20) verified.
-[PASS] 3. Symbolic Q[x] Jacobian invariance of the arcsine law verified.
-[PASS] 4. Symbolic Q[r, x] period-2 factorization, discriminant, and trapping identities verified.
-[PASS] 5. Symbolic Q[c] quartic conjugacy and exact infinite-digit Cantor moments (m2_Theta = 1/60) verified.
-[PASS] 6. Proof rational constant bounds, entropy chord grid, and 5000-point cascade check verified.
+[PASS] 1. Symbolic Q[r,u] centering, Q[t] r=4 witness, and Q[b] C_12(b) sign change (-75/256 to +3) verified.
+[PASS] 2. Formal power-series central-binomial identity in Q[[w]]/(w^20) verified.
+[PASS] 3. Symbolic Q[x] arcsine Jacobian polynomial identity verified.
+[PASS] 4. Symbolic Q[r,x] period-2 identities and exact Q(sqrt(5)) critical-return boundary case verified.
+[PASS] 5. Symbolic Q[c] quartic conjugacy and exact moments of Theta (E[(Theta-1/2)^2] = 1/60) verified.
+[PASS] 6. Proof Q-constants, 12-step inverse-branch kernel tree, and 10000/5000-pt float sanity grids verified.
 ALL CHECKS PASSED.
