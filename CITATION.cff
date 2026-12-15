@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
 title: "Reflection asymmetry under non-commuting fiber symmetry, odd-moment rigidity, and an entropy–asymmetry inequality for the logistic family"
 version: "4.0.0"
+url: "https://certxiv.org/abs/certxiv:2612.00041v4"
 repository-code: "https://github.com/tommac/logistic-asymmetry-chaos"
 license: CC-BY-4.0
 authors:
@@ -24,5 +25,5 @@ preferred-citation:
       given-names: "Tom"
       orcid: "https://orcid.org/0009-0004-5702-5302"
   year: 2026
-  notes: "Preprint"
-  url: "https://github.com/tommac/logistic-asymmetry-chaos"
+  notes: "Published in certXiv (certxiv:2612.00041v4, TCB-2 verified)"
+  url: "https://certxiv.org/abs/certxiv:2612.00041v4"

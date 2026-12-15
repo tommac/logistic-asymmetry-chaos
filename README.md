@@ -1,6 +1,6 @@
 # Reflection asymmetry under non-commuting fiber symmetry, odd-moment rigidity, and an entropy–asymmetry inequality for the logistic family
 
-**Tom Maciejewski** · Preprint, 2026 · [Read the paper (PDF)](paper.pdf)
+**Tom Maciejewski** · Published in [certXiv (`certxiv:2612.00041v4`)](https://certxiv.org/abs/certxiv:2612.00041v4), 2026 · [Download PDF](paper.pdf)
 
 ## Abstract
 
@@ -34,14 +34,14 @@ python3 anc/verify.py
   author = {Maciejewski, Tom},
   title  = {Reflection asymmetry under non-commuting fiber symmetry, odd-moment rigidity, and an entropy–asymmetry inequality for the logistic family},
   year   = {2026},
-  note   = {Preprint},
-  url    = {https://github.com/tommac/logistic-asymmetry-chaos},
+  note   = {Published in certXiv (certxiv:2612.00041v4, TCB-2 verified)},
+  url    = {https://certxiv.org/abs/certxiv:2612.00041v4},
 }
 ```
 
 ## Status
 
-This is a preprint and has not been peer reviewed. If you find an error, please open an issue.
+Published in certXiv at [https://certxiv.org/abs/certxiv:2612.00041v4](https://certxiv.org/abs/certxiv:2612.00041v4) (`TCB-2` container-sandbox verified). Source and verification suite archived at [https://github.com/tommac/logistic-asymmetry-chaos](https://github.com/tommac/logistic-asymmetry-chaos). If you find an error, please open an issue.
 
 ## License
 
