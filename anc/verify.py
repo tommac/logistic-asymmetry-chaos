@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Standalone verification suite for:
 Reflection asymmetry under non-commuting fiber symmetry, odd-moment rigidity,
-and an entropy-asymmetry inequality for the logistic family (v3.0.0).
+and an entropy-asymmetry inequality for the logistic family (v4.0.0).
 
 Uses only the Python 3 standard library (fractions, math) with RuntimeError guards
 (immune to python -O) so offline container replay in python:3.12.7-slim runs with
 zero external dependencies.
 """
+from __future__ import annotations
+
 from fractions import Fraction
 import math
 
@@ -107,19 +109,21 @@ def main() -> None:
             rhs_c = poly_add({}, rhs_c, Fraction(-1))
         C_polys[2 * k] = rhs_c
 
-    expected_c12 = {
-        (2,): Fraction(3),
-        (3,): Fraction(16),
-        (4,): Fraction(15),
-        (5,): Fraction(15),
-        (6,): Fraction(1),
+    expected_c_table = {
+        2: {(1,): Fraction(1)},
+        4: {(1,): Fraction(1), (2,): Fraction(1)},
+        6: {(2,): Fraction(3), (3,): Fraction(1)},
+        8: {(1,): Fraction(1), (2,): Fraction(1), (3,): Fraction(6), (4,): Fraction(1)},
+        10: {(2,): Fraction(5), (3,): Fraction(5), (4,): Fraction(10), (5,): Fraction(1)},
+        12: {(2,): Fraction(3), (3,): Fraction(16), (4,): Fraction(15), (5,): Fraction(15), (6,): Fraction(1)},
     }
-    check(C_polys[12] == expected_c12, f"Unexpected C_12(b): {C_polys[12]}")
+    for deg_even, exp_poly in expected_c_table.items():
+        check(C_polys[deg_even] == exp_poly, f"Unexpected C_{deg_even}(b): {C_polys[deg_even]} vs {exp_poly}")
     quartic_factor = {(i - 2,): v for (i,), v in C_polys[12].items()}
     val_at_minus_quarter = sum(v * (Fraction(-1, 4) ** e) for (e,), v in quartic_factor.items())
     val_at_zero = sum(v * (Fraction(0) ** e) for (e,), v in quartic_factor.items())
     check(val_at_minus_quarter == Fraction(-75, 256) and val_at_zero == Fraction(3), "C_12 sign-change values mismatch")
-    print("[PASS] 1. Symbolic Q[r,u] centering, Q[t] r=4 witness, and Q[b] C_12(b) sign change (-75/256 to +3) verified.")
+    print("[PASS] 1. Symbolic Q[r,u] centering, Q[t] r=4 witness, and Q[b] C_2..C_12 coefficient tables + C_12 sign change verified.")
 
     # 2. Theorem 5(3b): Exact formal power-series central-binomial moment check in Q[[w]]/(w^20):
     deg = 20
@@ -213,7 +217,23 @@ def main() -> None:
         )
         cantor_theta_moments[2 * k] = num / (Fraction(1) - Fraction(1, 4) ** (2 * k))
     check(cantor_theta_moments[2] == Fraction(1, 60), f"Exact E[(Theta-1/2)^2] != 1/60: {cantor_theta_moments[2]}")
-    print(f"[PASS] 5. Symbolic Q[c] quartic conjugacy and exact moments of Theta (E[(Theta-1/2)^2] = {cantor_theta_moments[2]}) verified.")
+    check(cantor_theta_moments[4] == Fraction(7, 20400), f"Exact E[(Theta-1/2)^4] != 7/20400: {cantor_theta_moments[4]}")
+    # Independent exact 2^10-atom dyadic truncation check of Theta_10 + 1/(2*4^10) = 1/2 + sum_{k=1}^{10} (+/- 1/8) 4^{-(k-1)}
+    m_trunc = 10
+    centered_atoms = [Fraction(0)]
+    for k_step in range(m_trunc):
+        shift = Fraction(1, 8) * (Fraction(1, 4) ** k_step)
+        centered_atoms = [x - shift for x in centered_atoms] + [x + shift for x in centered_atoms]
+    check(len(centered_atoms) == 1 << m_trunc, "Unexpected dyadic atom count")
+    tail_rad = Fraction(1, 6) * (Fraction(1, 4) ** m_trunc)  # |Theta - (1/2 + centered_atom)| <= (1/6) * 4^{-10}
+    for k in range(1, 7):
+        emp_mom = sum(x ** (2 * k) for x in centered_atoms) / len(centered_atoms)
+        err_bound = (2 * k) * (Fraction(1, 6) ** (2 * k - 1)) * tail_rad
+        check(abs(cantor_theta_moments[2 * k] - emp_mom) <= err_bound, f"Moment 2*{k} failed 1024-atom truncation check")
+    print(
+        f"[PASS] 5. Symbolic Q[c] quartic conjugacy and exact moments of Theta (m2={cantor_theta_moments[2]}, "
+        f"m4={cantor_theta_moments[4]}, all 2m<=12 cross-checked vs 1,024-atom exact dyadic truncation) verified."
+    )
 
     # 6. Theorem 5(2): Proof rational constant bounds, discrete backward-tree verification of the
     #    reflected inverse-branch Markov kernel P on [a_1, r/4], and deterministic IEEE-754 sanity grids:
@@ -286,7 +306,10 @@ def main() -> None:
         check(cascade_lb >= math.sqrt(4.0 - rv) / 32.0, f"Cascade lower bound failed at r={rv}")
         if n_steps >= 3:
             check(2.0 ** (-(n_steps - 2)) <= 2.0 * math.sqrt(2.0 * (4.0 - rv)) + 1e-14, f"Inverse-branch upper bound failed at r={rv}")
-    print("[PASS] 6. Proof Q-constants, 12-step inverse-branch kernel tree, and 10000/5000-pt float sanity grids verified.")
+    print(
+        "[PASS] 6. Proof Q-constants, 12-step float backward-tree diagnostic (r in {3.9,3.99,3.999,3.9999}, "
+        "unbucketed bottleneck + 1e-13 reflection buckets), and 10000/5000-pt float grids verified."
+    )
     print("ALL CHECKS PASSED.")
 
 
